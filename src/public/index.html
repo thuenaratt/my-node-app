@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Deployment Dashboard</h1>
+    <button onclick="checkStatus()">Check API Status</button>
+    <p id="result"></p>
+
+    <script>
+        async function checkStatus() {
+            const res = await fetch('/api/status');
+            const data = await res.json();
+            document.getElementById('result').innerText = JSON.stringify(data);
+        }
+    </script>
+</body>
+</html>
